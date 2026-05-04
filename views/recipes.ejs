@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>All Recipes</h1>
+    <% if (currentUser) { %>
+      <a class="btn btn-primary" href="/recipe/new">New Recipe</a>
+    <% } %>
+  </div>
+
+  <ul>
+    <% recipes.forEach(r => { %>
+      <li>
+        <a href="/recipes/<%= r._id %>"><%= r.dishName %></a> — <%= r.difficulty %>
+      </li>
+    <% }) %>
+  </ul>
+</div>
+<%- include('partials/footer') %>

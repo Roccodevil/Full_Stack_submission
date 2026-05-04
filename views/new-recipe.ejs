@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<div class="container">
+  <h1>New Recipe</h1>
+  <form action="/recipe" method="POST" class="needs-validation" novalidate>
+    <div class="mb-3">
+      <label class="form-label">Dish Name</label>
+      <input name="dishName" class="form-control" required>
+      <div class="invalid-feedback">Dish name is required.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Ingredients (comma-separated)</label>
+      <input name="ingredients" class="form-control" required>
+      <div class="invalid-feedback">At least one ingredient required.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Cooking Time (minutes)</label>
+      <input name="cookingTime" type="number" min="1" class="form-control" required>
+      <div class="invalid-feedback">Enter a valid time.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Difficulty</label>
+      <select name="difficulty" class="form-select" required>
+        <option value="">Choose...</option>
+        <option>Easy</option>
+        <option>Medium</option>
+        <option>Hard</option>
+      </select>
+      <div class="invalid-feedback">Select difficulty.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Instructions</label>
+      <textarea name="instructions" class="form-control" rows="6" required></textarea>
+      <div class="invalid-feedback">Instructions required.</div>
+    </div>
+    <button class="btn btn-primary">Create</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

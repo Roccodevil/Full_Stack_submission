@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+<div class="container">
+  <h1>Edit Recipe</h1>
+  <form action="/recipes/<%= recipe._id %>?_method=PUT" method="POST" class="needs-validation" novalidate>
+    <div class="mb-3">
+      <label class="form-label">Dish Name (not editable)</label>
+      <input name="dishName" class="form-control" value="<%= recipe.dishName %>" disabled>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Ingredients (comma-separated)</label>
+      <input name="ingredients" class="form-control" value="<%= recipe.ingredients.join(', ') %>" required>
+      <div class="invalid-feedback">At least one ingredient required.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Cooking Time (minutes)</label>
+      <input name="cookingTime" type="number" min="1" class="form-control" value="<%= recipe.cookingTime %>" required>
+      <div class="invalid-feedback">Enter a valid time.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Difficulty</label>
+      <select name="difficulty" class="form-select" required>
+        <option value="">Choose...</option>
+        <option <%= recipe.difficulty==='Easy' ? 'selected' : '' %>>Easy</option>
+        <option <%= recipe.difficulty==='Medium' ? 'selected' : '' %>>Medium</option>
+        <option <%= recipe.difficulty==='Hard' ? 'selected' : '' %>>Hard</option>
+      </select>
+      <div class="invalid-feedback">Select difficulty.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Instructions</label>
+      <textarea name="instructions" class="form-control" rows="6" required><%= recipe.instructions %></textarea>
+      <div class="invalid-feedback">Instructions required.</div>
+    </div>
+    <button class="btn btn-primary">Update</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<div class="container">
+  <h1><%= recipe.dishName %></h1>
+  <p><strong>Difficulty:</strong> <%= recipe.difficulty %></p>
+  <p><strong>Cooking Time:</strong> <%= recipe.cookingTime %> minutes</p>
+  <p><strong>Ingredients:</strong></p>
+  <ul>
+    <% recipe.ingredients.forEach(i => { %>
+      <li><%= i %></li>
+    <% }) %>
+  </ul>
+  <p><strong>Instructions:</strong></p>
+  <p><%= recipe.instructions %></p>
+
+  <% if (currentUser && recipe.author && currentUser._id.equals(recipe.author._id)) { %>
+    <a href="/recipes/<%= recipe._id %>/edit" class="btn btn-secondary">Edit</a>
+    <form action="/recipes/<%= recipe._id %>?_method=DELETE" method="POST" style="display:inline-block" onsubmit="return confirm('Delete?')">
+      <button class="btn btn-danger">Delete</button>
+    </form>
+  <% } %>
+  <a href="/recipes" class="btn btn-link">Back</a>
+</div>
+<%- include('partials/footer') %>
